@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>もじクイズ！ ひらがな・カタカナ・ABC・かんじ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- スタート画面（モード選択） -->
+    <main id="start-screen" class="screen active" aria-label="モード選択">
+      <div class="start-hero">
+        <div class="hero-badges" aria-hidden="true">
+          <span class="floating-char c1">あ</span>
+          <span class="floating-char c2">カ</span>
+          <span class="floating-char c3">A</span>
+          <span class="floating-char c4">漢</span>
+        </div>
+        <h1 class="app-title">もじクイズ！</h1>
+        <p class="app-subtitle">すきな モードを えらんで チャレンジしよう！</p>
+      </div>
+
+      <section class="partner-section" aria-label="おうえん なかまを えらぶ">
+        <div class="partner-header">
+          <h2 class="partner-title">おうえん なかま</h2>
+          <div class="partner-controls">
+            <button type="button" id="partner-all-btn" class="partner-pill active" aria-pressed="true">
+              <span aria-hidden="true">✨</span>
+              <span>みんな</span>
+            </button>
+            <button type="button" id="gallery-btn" class="partner-pill gallery-pill">
+              <span aria-hidden="true">🖼️</span>
+              <span>おおきく みる</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="partner-grid" class="partner-grid">
+          <button type="button" class="partner-card theme-coral" data-char-id="char1" aria-pressed="false" aria-label="なかま 1 をえらぶ">
+            <span class="partner-img-wrap">
+              <img src="picture/IMG_3011.JPG" alt="なかま 1" class="partner-thumb" decoding="async">
+            </span>
+            <span class="partner-stars" id="stars-char1">⭐ 0</span>
+          </button>
+
+          <button type="button" class="partner-card theme-magenta" data-char-id="char2" aria-pressed="false" aria-label="なかま 2 をえらぶ">
+            <span class="partner-img-wrap">
+              <img src="picture/IMG_3013.JPG" alt="なかま 2" class="partner-thumb" decoding="async">
+            </span>
+            <span class="partner-stars" id="stars-char2">⭐ 0</span>
+          </button>
+
+          <button type="button" class="partner-card theme-green" data-char-id="char3" aria-pressed="false" aria-label="なかま 3 をえらぶ">
+            <span class="partner-img-wrap">
+              <img src="picture/IMG_3014.JPG" alt="なかま 3" class="partner-thumb" decoding="async">
+            </span>
+            <span class="partner-stars" id="stars-char3">⭐ 0</span>
+          </button>
+
+          <button type="button" class="partner-card theme-violet" data-char-id="char4" aria-pressed="false" aria-label="なかま 4 をえらぶ">
+            <span class="partner-img-wrap">
+              <img src="picture/IMG_3015.JPG" alt="なかま 4" class="partner-thumb" decoding="async">
+            </span>
+            <span class="partner-stars" id="stars-char4">⭐ 0</span>
+          </button>
+        </div>
+
+        <p id="partner-status" class="partner-status">✨ みんなで こうたいして おうえんするよ！</p>
+      </section>
+
+      <!-- ごほうびスタンプ帳 バナー -->
+      <section class="stamp-banner-section" aria-label="ごほうびスタンプちょう">
+        <button type="button" id="open-stamp-book-btn" class="stamp-banner-btn">
+          <span class="stamp-banner-icon" aria-hidden="true">💮</span>
+          <span class="stamp-banner-info">
+            <span class="stamp-banner-title">ごほうび スタンプちょう</span>
+            <span id="start-stamp-summary" class="stamp-banner-sub">スタンプ 0こ ・ つぎまで あと 10もん</span>
+            <span class="stamp-mini-bar" aria-hidden="true">
+              <span id="start-stamp-bar-fill" class="stamp-mini-bar-fill" style="width: 0%"></span>
+            </span>
+          </span>
+          <span class="stamp-banner-arrow" aria-hidden="true">ひらく ➡</span>
+        </button>
+      </section>
+
+      <section class="mode-section" aria-label="あそぶ モードを えらぶ">
+        <h2 class="section-label">あそぶ モードを えらんでね</h2>
+        <div class="mode-grid">
+          <div class="mode-card mode-card-hiragana">
+            <button type="button" class="mode-btn mode-hiragana" data-mode="hiragana">
+              <span class="mode-icon" aria-hidden="true">あ</span>
+              <span class="mode-text">
+                <span class="mode-name">ひらがな</span>
+                <span class="mode-desc" id="desc-hiragana">あ〜ん（ぜんぶ 46もじ）</span>
+              </span>
+              <span class="mode-best" id="best-hiragana">さいこう 0かい</span>
+            </button>
+            <div class="mode-range-bar" role="group" aria-label="ひらがなの しゅつだいはんい">
+              <span class="mode-range-label">はんい：</span>
+              <div class="mode-range-pills">
+                <button type="button" class="mode-range-btn" data-range-group="hiragana" data-range-value="easy" aria-pressed="false">
+                  かんたん（あ〜な行）
+                </button>
+                <button type="button" class="mode-range-btn active" data-range-group="hiragana" data-range-value="all" aria-pressed="true">
+                  ぜんぶ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="mode-btn mode-katakana" data-mode="katakana">
+            <span class="mode-icon" aria-hidden="true">ア</span>
+            <span class="mode-text">
+              <span class="mode-name">カタカナ</span>
+              <span class="mode-desc">ア・イ・ウ・エ・オ</span>
+            </span>
+            <span class="mode-best" id="best-katakana">さいこう 0かい</span>
+          </button>
+
+          <div class="mode-card mode-card-alphabet">
+            <button type="button" class="mode-btn mode-alphabet" data-mode="alphabet">
+              <span class="mode-icon" id="icon-alphabet" aria-hidden="true">A</span>
+              <span class="mode-text">
+                <span class="mode-name">アルファベット</span>
+                <span class="mode-desc" id="desc-alphabet">A・B・C・D・E（おおもじ）</span>
+              </span>
+              <span class="mode-best" id="best-alphabet">さいこう 0かい</span>
+            </button>
+            <div class="mode-range-bar" role="group" aria-label="アルファベットの しゅつだいはんい">
+              <span class="mode-range-label">もじ：</span>
+              <div class="mode-range-pills">
+                <button type="button" class="mode-range-btn active" data-range-group="alphabet" data-range-value="upper" aria-pressed="true">
+                  おおもじ（ABC）
+                </button>
+                <button type="button" class="mode-range-btn" data-range-group="alphabet" data-range-value="lower" aria-pressed="false">
+                  こもじ（abc）
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="mode-btn mode-kanji3" data-mode="kanji3">
+            <span class="mode-icon" aria-hidden="true">漢</span>
+            <span class="mode-text">
+              <span class="mode-name">かんじ（3ねんせい）</span>
+              <span class="mode-desc">よみかた・かんじえらび（200じ）</span>
+            </span>
+            <span class="mode-best" id="best-kanji3">さいこう 0かい</span>
+          </button>
+        </div>
+      </section>
+
+      <p id="speech-warning" class="speech-warning hidden" role="status">
+        ※ このブラウザは おんせい よみあげに たいおうしていません。ヒントをつかって あそんでね！
+      </p>
+    </main>
+
+    <!-- クイズ画面 -->
+    <main id="quiz-screen" class="screen" aria-label="クイズ">
+      <header class="quiz-header">
+        <button type="button" id="back-btn" class="header-btn" aria-label="モード選択にもどる">
+          <span aria-hidden="true">🏠</span>
+          <span>もどる</span>
+        </button>
+
+        <div id="mode-badge" class="mode-badge">ひらがな</div>
+
+        <button type="button" id="sfx-btn" class="header-btn icon-only" aria-label="効果音のオンオフ" title="こうかおん">
+          <span id="sfx-icon" aria-hidden="true">🔔</span>
+        </button>
+      </header>
+
+      <!-- 連続正解数ステータス -->
+      <section class="streak-bar" aria-live="polite">
+        <div class="streak-card current">
+          <span class="streak-emoji" aria-hidden="true">🌟</span>
+          <div class="streak-info">
+            <span class="streak-label">れんぞく せいかい</span>
+            <span class="streak-value"><strong id="streak-count">0</strong> かい</span>
+          </div>
+        </div>
+        <div class="streak-card best">
+          <span class="streak-emoji" aria-hidden="true">👑</span>
+          <div class="streak-info">
+            <span class="streak-label">さいこう きろく</span>
+            <span class="streak-value"><strong id="best-count">0</strong> かい</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- クイズ中スタンプ進捗バー（タップでスタンプ帳を開く） -->
+      <button type="button" id="quiz-stamp-bar" class="quiz-stamp-bar" aria-label="ごほうびスタンプちょうを ひらく">
+        <span class="quiz-stamp-left">
+          <span aria-hidden="true">💮</span>
+          <span id="quiz-stamp-count" class="quiz-stamp-count">0こ</span>
+        </span>
+        <span id="quiz-stamp-dots" class="quiz-stamp-dots" aria-hidden="true"></span>
+        <span id="quiz-stamp-remain" class="quiz-stamp-remain">あと 10もん</span>
+      </button>
+
+      <!-- 漢字モード専用：出題形式切り替え -->
+      <section id="kanji-style-bar" class="kanji-style-bar hidden" aria-label="かんじクイズの けいしき">
+        <button type="button" class="kanji-style-btn active" data-style="mix" aria-pressed="true">
+          <span aria-hidden="true">🎲</span>
+          <span>ぜんぶ</span>
+        </button>
+        <button type="button" class="kanji-style-btn" data-style="reading" aria-pressed="false">
+          <span aria-hidden="true">📖</span>
+          <span>よみかた</span>
+        </button>
+        <button type="button" class="kanji-style-btn" data-style="kanji" aria-pressed="false">
+          <span aria-hidden="true">✏️</span>
+          <span>かんじえらび</span>
+        </button>
+      </section>
+
+      <!-- 問題エリア（おうえんキャラ＆音声読み上げボタン） -->
+      <section class="question-card">
+        <div class="mascot-stage">
+          <button type="button" id="mascot-btn" class="mascot-frame theme-coral" aria-label="おうえん キャラクターを タップ">
+            <img id="mascot-img" class="mascot-img" src="picture/IMG_3011.JPG" alt="おうえん キャラクター" decoding="async">
+          </button>
+          <div class="speech-bubble">
+            <p id="question-prompt" class="question-prompt">きこえた もじは どれかな？</p>
+            <div id="feedback-msg" class="feedback-msg" aria-live="assertive"></div>
+          </div>
+        </div>
+
+        <!-- 漢字モード専用：問題ステージ -->
+        <div id="kanji-stage" class="kanji-stage hidden">
+          <div id="kanji-type-tag" class="kanji-type-tag">よみかた クイズ</div>
+          <div id="kanji-hero-wrap" class="kanji-hero-wrap hidden">
+            <span id="kanji-hero-char" class="kanji-hero-char">氷</span>
+            <span id="kanji-hero-okuri" class="kanji-hero-okuri"></span>
+          </div>
+          <p id="kanji-sentence" class="kanji-sentence"></p>
+        </div>
+
+        <div class="question-actions">
+          <button type="button" id="speak-btn" class="speak-btn" aria-label="問題の文字を読み上げる">
+            <span class="speak-waves" aria-hidden="true">
+              <span class="wave w1"></span>
+              <span class="wave w2"></span>
+            </span>
+            <span class="speak-icon" aria-hidden="true">🔊</span>
+            <span id="speak-label" class="speak-label">もじを よみあげる</span>
+          </button>
+
+          <button type="button" id="hint-btn" class="hint-btn" aria-label="ヒントをみる">
+            <span aria-hidden="true">💡</span>
+            <span>ヒント</span>
+          </button>
+        </div>
+
+        <div id="hint-box" class="hint-box hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- 4択ボタン -->
+      <section class="choices-grid" id="choices-grid" aria-label="こたえの せんたくし">
+        <!-- JSで4つのボタンを生成 -->
+      </section>
+    </main>
+  </div>
+
+  <!-- 正解時の花丸オーバーレイ -->
+  <div id="celebration-overlay" class="celebration-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="praise-title">
+    <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+    <div class="celebration-card" id="celebration-card">
+      <div class="celebration-visual">
+        <div class="hanamaru-wrap" aria-hidden="true">
+          <svg class="hanamaru-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- 外側の花びら -->
+            <path class="hanamaru-petals"
+              d="M110,18
+                 C126,6 150,18 148,38
+                 C168,36 184,56 172,74
+                 C192,82 198,108 180,120
+                 C194,136 186,162 166,164
+                 C170,184 148,200 132,188
+                 C122,206 96,206 86,188
+                 C70,200 48,184 52,164
+                 C32,162 24,136 38,120
+                 C20,108 26,82 46,74
+                 C34,56 50,36 70,38
+                 C68,18 92,6 110,18 Z"
+              fill="#FFF0F3" stroke="#FF477E" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- 内側のうずまき丸 -->
+            <path class="hanamaru-spiral"
+              d="M110,48
+                 A62,62 0 1,1 109,48.01
+                 M110,59
+                 A51,51 0 1,1 68,80"
+              fill="none" stroke="#FF477E" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+          <div id="answer-reveal" class="answer-reveal">あ</div>
+        </div>
+
+        <div id="celebration-char-wrap" class="celebration-char-wrap theme-coral">
+          <img id="celebration-char-img" class="celebration-char-img" src="picture/IMG_3011.JPG" alt="おいわい キャラクター" decoding="async">
+          <span id="celebration-star-badge" class="celebration-star-badge">⭐ +1</span>
+        </div>
+      </div>
+
+      <h2 id="praise-title" class="praise-title">せいかい！ すごいね！</h2>
+      <p id="praise-sub" class="praise-sub">れんぞく 3かい せいかい！</p>
+
+      <div id="kanji-answer-info" class="kanji-answer-info hidden">
+        <p id="kanji-answer-sentence" class="kanji-answer-sentence"></p>
+        <p id="kanji-answer-readings" class="kanji-answer-readings"></p>
+      </div>
+
+      <!-- 10問正解ごほうびスタンプ獲得ボックス -->
+      <div id="stamp-reward-box" class="stamp-reward-box hidden">
+        <div class="stamp-reward-header">🎉 10もん せいかい ごほうび！</div>
+        <div class="stamp-reward-body">
+          <div id="stamp-reward-seal" class="stamp-seal stamp-reward-seal theme-coral">
+            <img id="stamp-reward-img" src="picture/IMG_3011.JPG" alt="もらった スタンプ" decoding="async">
+            <span class="stamp-seal-ribbon">GET!</span>
+          </div>
+          <div class="stamp-reward-text">
+            <p id="stamp-reward-msg" class="stamp-reward-msg">あたらしい スタンプを ゲット！</p>
+            <button type="button" id="celebration-stamp-btn" class="stamp-reward-open-btn">
+              <span aria-hidden="true">💮</span>
+              <span>スタンプちょうを みる</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p id="celebration-stamp-hint" class="celebration-stamp-hint">💮 つぎの スタンプまで あと 10もん！</p>
+
+      <button type="button" id="next-btn" class="next-btn">
+        <span>つぎの もんだいへ</span>
+        <span aria-hidden="true">➡</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- なかま ギャラリー モーダル -->
+  <div id="gallery-overlay" class="gallery-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <h2 id="gallery-title" class="gallery-title">🖼️ なかま ギャラリー</h2>
+        <button type="button" id="gallery-close-btn" class="gallery-close-btn" aria-label="ギャラリーをとじる">✕</button>
+      </div>
+
+      <p class="gallery-desc">クイズに せいかいすると ⭐ が ふえるよ！</p>
+
+      <button type="button" id="gallery-stage" class="gallery-stage theme-coral" aria-label="イラストをタップして おうえん">
+        <img id="gallery-main-img" class="gallery-main-img" src="picture/IMG_3011.JPG" alt="えらんだ なかま" decoding="async">
+        <span id="gallery-main-stars" class="gallery-main-stars">⭐ 0</span>
+      </button>
+
+      <div id="gallery-thumbs" class="gallery-thumbs" aria-label="なかまを きりかえる">
+        <button type="button" class="gallery-thumb-btn theme-coral active" data-char-id="char1" aria-label="なかま 1 をみる">
+          <img src="picture/IMG_3011.JPG" alt="なかま 1" decoding="async">
+        </button>
+        <button type="button" class="gallery-thumb-btn theme-magenta" data-char-id="char2" aria-label="なかま 2 をみる">
+          <img src="picture/IMG_3013.JPG" alt="なかま 2" decoding="async">
+        </button>
+        <button type="button" class="gallery-thumb-btn theme-green" data-char-id="char3" aria-label="なかま 3 をみる">
+          <img src="picture/IMG_3014.JPG" alt="なかま 3" decoding="async">
+        </button>
+        <button type="button" class="gallery-thumb-btn theme-violet" data-char-id="char4" aria-label="なかま 4 をみる">
+          <img src="picture/IMG_3015.JPG" alt="なかま 4" decoding="async">
+        </button>
+      </div>
+
+      <button type="button" id="gallery-select-btn" class="gallery-select-btn">
+        <span aria-hidden="true">🤝</span>
+        <span>この なかまと あそぶ！</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ごほうびスタンプ帳 モーダル -->
+  <div id="stamp-book-overlay" class="stamp-book-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="stamp-book-title">
+    <div class="stamp-book-card">
+      <div class="stamp-book-header">
+        <h2 id="stamp-book-title" class="stamp-book-title">💮 ごほうび スタンプちょう</h2>
+        <button type="button" id="stamp-book-close-btn" class="gallery-close-btn" aria-label="スタンプちょうを とじる">✕</button>
+      </div>
+
+      <p class="stamp-book-rule">10もん せいかい するごとに スタンプが 1こ もらえるよ！</p>
+
+      <div class="stamp-progress-panel">
+        <div class="stamp-progress-stats">
+          <span id="stamp-total-correct" class="stamp-stat-chip">🌟 せいかい 0もん</span>
+          <span id="stamp-total-count" class="stamp-stat-chip highlight">💮 スタンプ 0こ</span>
+        </div>
+        <div class="stamp-next-row">
+          <span id="stamp-next-label" class="stamp-next-label">つぎの スタンプまで あと 10もん！</span>
+          <span id="stamp-next-fraction" class="stamp-next-fraction">0 / 10</span>
+        </div>
+        <div class="stamp-progress-track" aria-hidden="true">
+          <div id="stamp-progress-fill" class="stamp-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stamp-sheet">
+        <div class="stamp-sheet-top">
+          <span id="stamp-page-label" class="stamp-page-label">1ページめ（1〜10こめ）</span>
+          <span id="stamp-page-badge" class="stamp-page-badge hidden">👑 まんたん！</span>
+        </div>
+        <div id="stamp-grid" class="stamp-grid" aria-label="スタンプ いちらん">
+          <!-- JSで10マスを生成 -->
+        </div>
+      </div>
+
+      <p id="stamp-detail-msg" class="stamp-detail-msg">スタンプを タップすると きろくが みられるよ！</p>
+
+      <div id="stamp-pager" class="stamp-pager">
+        <button type="button" id="stamp-prev-page" class="stamp-page-btn" aria-label="まえの ページ">◀ まえ</button>
+        <span id="stamp-pager-num" class="stamp-pager-num">1 / 1</span>
+        <button type="button" id="stamp-next-page" class="stamp-page-btn" aria-label="つぎの ページ">つぎ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="kanji3-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
