@@ -133,6 +133,42 @@ button:focus-visible {
   --char-soft: #f5f0ff;
 }
 
+.theme-sky {
+  --char-color: #29b6f6;
+  --char-dark: #0288d1;
+  --char-soft: #eaf8ff;
+}
+
+.theme-indigo {
+  --char-color: #5c6bc0;
+  --char-dark: #3949ab;
+  --char-soft: #eef0ff;
+}
+
+.theme-teal {
+  --char-color: #14b8a6;
+  --char-dark: #0f766e;
+  --char-soft: #eafcf9;
+}
+
+.theme-lime {
+  --char-color: #84cc16;
+  --char-dark: #4d7c0f;
+  --char-soft: #f4fce8;
+}
+
+.theme-amber {
+  --char-color: #f59e0b;
+  --char-dark: #b45309;
+  --char-soft: #fff9e6;
+}
+
+.theme-emerald {
+  --char-color: #10b981;
+  --char-dark: #047857;
+  --char-soft: #ecfdf5;
+}
+
 /* ===========================
    Start Screen
 =========================== */
@@ -280,8 +316,8 @@ button:focus-visible {
 
 .partner-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 .partner-card {
@@ -1560,6 +1596,8 @@ button:focus-visible {
 .gallery-card {
   width: 100%;
   max-width: 440px;
+  max-height: 92dvh;
+  overflow-y: auto;
   background: #ffffff;
   border-radius: 32px;
   padding: 20px 20px 22px;
@@ -1653,8 +1691,8 @@ button:focus-visible {
 
 .gallery-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
   margin-bottom: 16px;
 }
 

@@ -201,6 +201,48 @@
       theme: "theme-violet",
       label: "なかま 4",
       statusText: "💜 なかま 4 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char5",
+      src: "picture/IMG_3092.JPG",
+      theme: "theme-sky",
+      label: "なかま 5",
+      statusText: "🩵 なかま 5 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char6",
+      src: "picture/IMG_3094.JPG",
+      theme: "theme-indigo",
+      label: "なかま 6",
+      statusText: "🏠 なかま 6 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char7",
+      src: "picture/IMG_3095.JPG",
+      theme: "theme-teal",
+      label: "なかま 7",
+      statusText: "💚 なかま 7 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char8",
+      src: "picture/IMG_3096.JPG",
+      theme: "theme-lime",
+      label: "なかま 8",
+      statusText: "🌟 なかま 8 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char9",
+      src: "picture/IMG_2789.JPG",
+      theme: "theme-amber",
+      label: "なかま 9",
+      statusText: "🐤 なかま 9 が ずっと おうえんするよ！"
+    },
+    {
+      id: "char10",
+      src: "picture/IMG_2789_1.JPG",
+      theme: "theme-emerald",
+      label: "なかま 10",
+      statusText: "🐢 なかま 10 が ずっと おうえんするよ！"
     }
   ];
 
@@ -224,7 +266,10 @@
     selectedPartner: "all",
     charQueue: [],
     currentChar: CHARACTERS[0],
-    charStars: { char1: 0, char2: 0, char3: 0, char4: 0 },
+    charStars: CHARACTERS.reduce((acc, c) => {
+      acc[c.id] = 0;
+      return acc;
+    }, {}),
     galleryCharId: "char1",
     kanjiStyle: "mix",
     currentKanjiType: null,
@@ -246,7 +291,8 @@
   const speechWarning = document.getElementById("speech-warning");
 
   const partnerAllBtn = document.getElementById("partner-all-btn");
-  const partnerCards = document.querySelectorAll(".partner-card");
+  const partnerGrid = document.getElementById("partner-grid");
+  let partnerCards = [];
   const partnerStatus = document.getElementById("partner-status");
   const galleryBtn = document.getElementById("gallery-btn");
 
@@ -302,7 +348,8 @@
   const galleryStage = document.getElementById("gallery-stage");
   const galleryMainImg = document.getElementById("gallery-main-img");
   const galleryMainStars = document.getElementById("gallery-main-stars");
-  const galleryThumbBtns = document.querySelectorAll(".gallery-thumb-btn");
+  const galleryThumbs = document.getElementById("gallery-thumbs");
+  let galleryThumbBtns = [];
   const gallerySelectBtn = document.getElementById("gallery-select-btn");
 
   const openStampBookBtn = document.getElementById("open-stamp-book-btn");
@@ -641,6 +688,70 @@
       },
       { once: true }
     );
+  }
+
+  function buildCharacterUI() {
+    partnerGrid.innerHTML = "";
+    galleryThumbs.innerHTML = "";
+    partnerCards = [];
+    galleryThumbBtns = [];
+
+    CHARACTERS.forEach((char, idx) => {
+      // Start screen partner card
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `partner-card ${char.theme}`;
+      card.dataset.charId = char.id;
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", `${char.label} をえらぶ`);
+
+      const imgWrap = document.createElement("span");
+      imgWrap.className = "partner-img-wrap";
+      const img = document.createElement("img");
+      img.src = char.src;
+      img.alt = char.label;
+      img.className = "partner-thumb";
+      img.decoding = "async";
+      imgWrap.appendChild(img);
+
+      const stars = document.createElement("span");
+      stars.className = "partner-stars";
+      stars.id = `stars-${char.id}`;
+      stars.textContent = "⭐ 0";
+
+      card.appendChild(imgWrap);
+      card.appendChild(stars);
+      card.addEventListener("click", () => {
+        playMascotChirp();
+        state.selectedPartner = char.id;
+        saveCharacterData();
+        triggerOneShotAnimation(card, "bounce");
+      });
+
+      partnerGrid.appendChild(card);
+      partnerCards.push(card);
+
+      // Gallery thumbnail button
+      const thumb = document.createElement("button");
+      thumb.type = "button";
+      thumb.className = `gallery-thumb-btn ${char.theme}${idx === 0 ? " active" : ""}`;
+      thumb.dataset.charId = char.id;
+      thumb.setAttribute("aria-label", `${char.label} をみる`);
+
+      const thumbImg = document.createElement("img");
+      thumbImg.src = char.src;
+      thumbImg.alt = char.label;
+      thumbImg.decoding = "async";
+      thumb.appendChild(thumbImg);
+
+      thumb.addEventListener("click", () => {
+        playTapSound();
+        renderGalleryCharacter(char.id, true);
+      });
+
+      galleryThumbs.appendChild(thumb);
+      galleryThumbBtns.push(thumb);
+    });
   }
 
   function updatePartnerUI() {
@@ -1672,17 +1783,6 @@
     saveCharacterData();
   });
 
-  partnerCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const charId = card.dataset.charId;
-      if (!charId) return;
-      playMascotChirp();
-      state.selectedPartner = charId;
-      saveCharacterData();
-      triggerOneShotAnimation(card, "bounce");
-    });
-  });
-
   galleryBtn.addEventListener("click", openGallery);
 
   galleryCloseBtn.addEventListener("click", () => {
@@ -1700,15 +1800,6 @@
   galleryStage.addEventListener("click", () => {
     playMascotChirp();
     triggerOneShotAnimation(galleryStage, "hop");
-  });
-
-  galleryThumbBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const charId = btn.dataset.charId;
-      if (!charId) return;
-      playTapSound();
-      renderGalleryCharacter(charId, true);
-    });
   });
 
   gallerySelectBtn.addEventListener("click", () => {
@@ -1872,6 +1963,7 @@
   });
 
   // Initialize
+  buildCharacterUI();
   loadBestStreaks();
   loadCharacterData();
   loadStampData();
